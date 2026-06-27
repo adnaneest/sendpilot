@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SendingPilot - Gmail Cold Email Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+ <style>
+    :root {
+      --blue:       #2563eb;
+      --blue-light: #3b82f6;
+      --blue-dark:  #1d4ed8;
+      --blue-pale:  #eff6ff;
+      --navy:       #0f172a;
+      --slate:      #1e293b;
+      --gray:       #64748b;
+      --light-gray: #94a3b8;
+      --bg:         #f8faff;
+      --white:      #ffffff;
+      --green:      #10b981;
+      --green-pale: #ecfdf5;
+      --amber:      #f59e0b;
+      --border:     #e2e8f0;
+      --border-dark:#334155;
+      --font:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius:     12px;
+      --radius-lg:  20px;
+      --shadow:     0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);
+      --shadow-md:  0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.05);
+      --shadow-lg:  0 20px 25px -5px rgba(0,0,0,.10),0 8px 10px -6px rgba(0,0,0,.05);
+      --container:  1200px;
+      --py:         96px;
+    }
+
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--slate);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      color: var(--navy);
+    }
+    .section-sub {
+      font-size: 18px;
+      color: var(--gray);
+      margin-top: 16px;
+      line-height: 1.7;
+      max-width: 580px;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 16px auto 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all .2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,.35); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,.4); }
+    .btn-ghost { background: transparent; color: var(--slate); border: 2px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-ghost-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.3); }
+    .btn-ghost-white:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+    .btn-white { background: #fff; color: var(--blue); font-weight: 700; }
+    .btn-white:hover { background: #f0f9ff; transform: translateY(-1px); }
+    .btn-lg { padding: 18px 36px; font-size: 17px; border-radius: 12px; }
+
+    /* ============================================================
+       NAV - FIXED FOR SMALL SCREENS
+    ============================================================ */
+    .sp-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .sp-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .nav-logo .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--blue);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray); transition: color .2s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-cta .btn { padding: 10px 16px; font-size: 13px; }
+
+    /* Mobile nav toggle */
+    .nav-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--navy); padding: 4px; }
+    @media(max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 16px 24px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); gap: 12px; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .nav-cta .btn-ghost { display: none; }
+      .nav-cta .btn { padding: 8px 14px; font-size: 12px; }
+    }
+
+    /* Hero */
+    #section-hero {
+      background: var(--navy);
+      padding: 100px 0 80px;
+      overflow: hidden;
+      position: relative;
+    }
+    #section-hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37,99,235,.15);
+      border: 1px solid rgba(37,99,235,.3);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -.03em;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .hero-title .accent { color: #60a5fa; }
+    .hero-sub { font-size: 18px; color: var(--light-gray); line-height: 1.7; margin-bottom: 32px; max-width: 480px; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-note { margin-top: 20px; font-size: 13px; color: var(--gray); }
+    .hero-note span { color: var(--light-gray); }
+
+    .hero-visual { display: flex; flex-direction: column; gap: 10px; position: relative; }
+    .hero-visual-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 6px;
+    }
+    .seq-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateX(24px);
+      animation: slideIn .5s forwards;
+    }
+    .seq-card:nth-child(2) { animation-delay: .4s; }
+    .seq-card:nth-child(3) { animation-delay: .9s; }
+    .seq-card:nth-child(4) { animation-delay: 1.4s; }
+    .seq-card:nth-child(5) { animation-delay: 1.9s; }
+    .seq-card:nth-child(6) { animation-delay: 2.4s; }
+    @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+    .seq-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .seq-icon.blue { background: rgba(37,99,235,.25); }
+    .seq-icon.green { background: rgba(16,185,129,.25); }
+    .seq-icon.amber { background: rgba(245,158,11,.25); }
+    .seq-icon.rose { background: rgba(239,68,68,.2); }
+    .seq-info { flex: 1; }
+    .seq-title { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 1px; }
+    .seq-detail { font-size: 11px; color: var(--light-gray); }
+    .seq-status { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
+    .seq-status.sent { background: rgba(37,99,235,.25); color: #93c5fd; }
+    .seq-status.opened { background: rgba(16,185,129,.25); color: #6ee7b7; }
+    .seq-status.auto { background: rgba(245,158,11,.2); color: #fcd34d; }
+    .seq-status.stopped { background: rgba(239,68,68,.15); color: #fca5a5; }
+    .seq-connector {
+      width: 2px;
+      height: 10px;
+      background: rgba(255,255,255,.08);
+      margin-left: 17px;
+      opacity: 0;
+      animation: fadeIn .3s forwards;
+    }
+    .seq-connector:nth-of-type(1) { animation-delay: .4s; }
+    .seq-connector:nth-of-type(2) { animation-delay: .9s; }
+    .seq-connector:nth-of-type(3) { animation-delay: 1.4s; }
+    .seq-connector:nth-of-type(4) { animation-delay: 1.9s; }
+    .seq-connector:nth-of-type(5) { animation-delay: 2.4s; }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* Credibility Strip */
+    #section-credibility { background: #fff; border-bottom: 1px solid var(--border); padding: 24px 0; }
+    .cred-inner { display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; }
+    .cred-pill { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--slate); }
+    .cred-check {
+      width: 20px;
+      height: 20px;
+      background: var(--green-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .cred-divider { width: 1px; height: 20px; background: var(--border); }
+
+    /* Problem Section */
+    #section-problem { background: var(--bg); padding: var(--py) 0; }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .problem-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-card.highlighted { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), var(--shadow-lg); }
+    .problem-card.highlighted::after {
+      content: 'SendingPilot';
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: .05em;
+    }
+    .problem-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      margin-bottom: 14px;
+    }
+    .problem-label.blue { color: var(--blue); }
+    .problem-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+    .problem-card > p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+    .prob-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .prob-list li { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; }
+    .prob-list.bad li { color: var(--gray); }
+    .prob-list.good li { color: var(--slate); }
+
+    /* Wizard */
+    #section-wizard { background: #fff; padding: var(--py) 0; }
+    .wizard-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .wizard-chrome {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chrome-dots { display: flex; gap: 5px; }
+    .chrome-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .chrome-dot.r { background: #ff5f57; }
+    .chrome-dot.y { background: #febc2e; }
+    .chrome-dot.g { background: #28c840; }
+    .chrome-url {
+      flex: 1;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: var(--light-gray);
+      font-family: monospace;
+    }
+    .wizard-body { display: grid; grid-template-columns: 1fr 360px; }
+    .wizard-slides {
+      position: relative;
+      min-height: 520px;
+      border-right: 1px solid var(--border);
+    }
+    .wizard-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity .4s ease;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .wizard-slide.active { opacity: 1; pointer-events: all; }
+    .wizard-slide img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .wizard-callout { padding: 32px 28px; display: flex; flex-direction: column; background: #fff; }
+    .callout-panel { display: none; flex-direction: column; }
+    .callout-panel.active { display: flex; }
+    .callout-step {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .callout-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .callout-desc { font-size: 14px; color: var(--gray); line-height: 1.65; margin-bottom: 20px; }
+    .callout-pts { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .callout-pts li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-weight: 500; color: var(--slate); line-height: 1.45; }
+    .callout-pts li .pt-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--blue-pale);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .wizard-controls {
+      border-top: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+    }
+    .wizard-dots { display: flex; gap: 6px; align-items: center; }
+    .wizard-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .wizard-dot.active { width: 22px; border-radius: 4px; background: var(--blue); }
+    .wizard-nav { display: flex; gap: 6px; }
+    .wizard-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: 16px;
+    }
+    .wizard-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .wizard-counter { font-size: 12px; color: var(--light-gray); font-weight: 500; }
+
+    /* Wizard Hover Toolbar */
+    .wizard-hover-toolbar {
+      position: absolute;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(20, 20, 30, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      z-index: 25;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    }
+    .wizard-hover-toolbar .toolbar-icon {
+      font-size: 1.2rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    }
+    .wizard-hover-toolbar .toolbar-text {
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 600px) {
+      .wizard-hover-toolbar {
+        bottom: 60px;
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        white-space: normal;
+        text-align: center;
+        width: max-content;
+        max-width: 90%;
+      }
+    }
+
+    /* Features */
+    #section-features { background: var(--bg); padding: var(--py) 0; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all .2s;
+    }
+    .feat-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .feat-card.featured { background: var(--navy); border-color: var(--navy); }
+    .feat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+      background: var(--blue-pale);
+    }
+    .feat-card.featured .feat-icon { background: rgba(255,255,255,.1); }
+    .feat-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; letter-spacing: -.01em; }
+    .feat-card.featured h3 { color: #fff; }
+    .feat-card p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+    .feat-card.featured p { color: #93c5fd; }
+    .feat-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--green-pale);
+      padding: 3px 9px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    /* Privacy */
+    #section-privacy { background: var(--navy); padding: var(--py) 0; position: relative; overflow: hidden; }
+    #section-privacy::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(37,99,235,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .privacy-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .privacy-left .section-title { color: #fff; }
+    .privacy-left .section-sub { color: var(--light-gray); }
+    .privacy-pts { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
+    .privacy-pt { display: flex; gap: 16px; align-items: flex-start; }
+    .privacy-pt-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(37,99,235,.2);
+      border: 1px solid rgba(37,99,235,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .privacy-pt h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .privacy-pt p { font-size: 13px; color: var(--light-gray); line-height: 1.6; }
+    .privacy-visual {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .pv-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .pv-flow { display: flex; flex-direction: column; gap: 10px; }
+    .pv-row { display: flex; align-items: center; gap: 10px; }
+    .pv-box {
+      flex: 1;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .pv-box.hl { background: rgba(37,99,235,.2); border-color: rgba(37,99,235,.4); }
+    .pv-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 3px;
+    }
+    .pv-value { font-size: 13px; font-weight: 700; color: #fff; }
+    .pv-box.hl .pv-value { color: #93c5fd; }
+    .pv-arrow { font-size: 16px; color: var(--gray); }
+    .pv-note {
+      margin-top: 16px;
+      padding: 14px;
+      background: rgba(16,185,129,.1);
+      border: 1px solid rgba(16,185,129,.2);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .pv-note span { font-size: 13px; font-weight: 600; color: #6ee7b7; }
+
+    /* Autopilot */
+    #section-autopilot { background: var(--bg); padding: var(--py) 0; }
+    .autopilot-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--blue), rgba(37,99,235,.1));
+    }
+    .tl-item { position: relative; padding-bottom: 28px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid var(--bg);
+      z-index: 1;
+    }
+    .tl-dot.green { background: var(--green); }
+    .tl-dot.amber { background: var(--amber); }
+    .tl-day {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+    .tl-day.green { color: var(--green); }
+    .tl-day.amber { color: var(--amber); }
+    .tl-item h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .tl-item p { font-size: 13px; color: var(--gray); }
+    .tl-infinite {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+    .tl-infinite-icon { font-size: 28px; }
+    .tl-infinite h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .tl-infinite p { font-size: 13px; color: var(--gray); }
+
+    /* Comparison */
+    #section-comparison { background: #fff; padding: var(--py) 0; }
+    .comparison-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .comparison-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .comparison-table th {
+      padding: 18px 24px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: var(--bg);
+      color: var(--gray);
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th.sp { background: var(--blue); color: #fff; }
+    .comparison-table td {
+      padding: 15px 24px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--slate);
+    }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table td.sp { background: #eff6ff; font-weight: 600; color: var(--navy); }
+    .comparison-table td.row-label { font-weight: 600; color: var(--navy); font-size: 14px; }
+    .comparison-table tr:hover td { background: var(--bg); }
+    .comparison-table tr:hover td.sp { background: #dbeafe; }
+    .ct-yes { color: var(--green); font-weight: 700; }
+    .ct-no { color: var(--light-gray); }
+    .ct-partial { color: var(--amber); font-weight: 600; }
+    .ct-sp { color: var(--blue); font-weight: 700; }
+
+    /* Personas */
+    #section-personas { background: var(--bg); padding: var(--py) 0; }
+    .personas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .persona-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      transition: all .2s;
+    }
+    .persona-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .persona-emoji { font-size: 40px; margin-bottom: 16px; }
+    .persona-tier {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-pale);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .persona-card h3 { font-size: 21px; font-weight: 800; color: var(--navy); margin-bottom: 12px; letter-spacing: -.02em; }
+    .persona-card > p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+    .persona-feats { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .persona-feats li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate);
+      line-height: 1.4;
+    }
+    .persona-feats li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+    /* Pricing */
+    #section-pricing { background: #fff; padding: var(--py) 0; }
+    .pricing-toggle-wrap { display: flex; justify-content: center; margin-bottom: 48px; }
+    .pricing-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .tog-btn {
+      padding: 10px 24px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .tog-btn.active { background: #fff; color: var(--navy); box-shadow: var(--shadow); }
+    .tog-save {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 100px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 20px; }
+    .pricing-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      position: relative;
+      transition: all .2s;
+    }
+    .pricing-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .pricing-card.popular { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+      letter-spacing: .04em;
+    }
+    .p-tier { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
+    .p-seats { font-size: 13px; color: var(--gray); margin-bottom: 20px; display: flex; align-items: center; gap: 5px; }
+    .p-price { margin-bottom: 6px; }
+    .p-amount { font-size: 40px; font-weight: 900; color: var(--navy); letter-spacing: -.03em; line-height: 1; }
+    .p-period { font-size: 14px; color: var(--gray); }
+    .p-note { font-size: 12px; color: var(--light-gray); margin-bottom: 24px; line-height: 1.5; min-height: 36px; }
+    .p-divider { height: 1px; background: var(--border); margin: 18px 0; }
+    .p-feats { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 26px; }
+    .p-feats li { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; color: var(--slate); line-height: 1.4; }
+    .p-feats li .ck { color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .p-cta {
+      width: 100%;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .p-cta.outline { border: 2px solid var(--border); color: var(--slate); }
+    .p-cta.outline:hover { border-color: var(--blue); color: var(--blue); }
+    .p-cta.filled { background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,.3); }
+    .p-cta.filled:hover { background: var(--blue-dark); }
+    .enterprise-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .enterprise-card h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .enterprise-card > div > p { font-size: 14px; color: var(--gray); }
+    .pricing-footnote { text-align: center; margin-top: 24px; font-size: 13px; color: var(--light-gray); }
+
+    /* FAQ */
+    #section-faq { background: var(--bg); padding: var(--py) 0; }
+    .faq-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .faq-q:hover { color: var(--blue); }
+    .faq-chevron { font-size: 18px; transition: transform .3s; color: var(--light-gray); flex-shrink: 0; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Final CTA */
+    #section-final-cta {
+      background: var(--blue);
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #section-final-cta::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255,255,255,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .fct-title {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -.03em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .fct-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 36px;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .fct-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .fct-note { margin-top: 20px; font-size: 13px; color: rgba(255,255,255,.5); position: relative; }
+
+    /* Footer */
+    .sp-footer { background: var(--navy); padding: 56px 0 28px; }
+    .footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+    .footer-brand p { font-size: 14px; color: var(--gray); line-height: 1.6; margin-top: 12px; }
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: 14px; color: var(--light-gray); transition: color .2s; }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p { font-size: 13px; color: var(--gray); }
+.wizard-hover-toolbar .toolbar-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  flex-shrink: 0;
+  pointer-events: all;
+  transition: background 0.2s;
+}
+.wizard-hover-toolbar .toolbar-close:hover {
+  background: rgba(255,255,255,0.3);
+}
+    /* Responsive */
+    @media(max-width: 1024px) {
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .wizard-body { grid-template-columns: 1fr; }
+      .wizard-callout { border-top: 1px solid var(--border); }
+    }
+    @media(max-width: 768px) {
+      :root { --py: 64px; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .privacy-inner { grid-template-columns: 1fr; }
+      .autopilot-inner { grid-template-columns: 1fr; }
+      .personas-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .cred-divider { display: none; }
+      .enterprise-card { flex-direction: column; align-items: flex-start; }
+    }
+    @media(max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .nav-cta .btn { padding: 6px 10px; font-size: 11px; }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      .seq-card, .seq-connector { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+============================================================ -->
+<nav class="sp-nav">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <span class="logo-icon">✈️</span>
+      SendingPilot
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#section-wizard">How It Works</a></li>
+      <li><a href="#section-features">Features</a></li>
+      <li><a href="#section-comparison">Compare</a></li>
+      <li><a href="#section-pricing">Pricing</a></li>
+      <li><a href="#section-faq">FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#section-pricing" class="btn btn-ghost">See Pricing</a>
+      <a href="#section-pricing" class="btn btn-primary">Get SendingPilot</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     SECTION 1 - HERO
+============================================================ -->
+<section id="section-hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-tag">✈️ Gmail-Native Cold Email Automation</div>
+        <h1 class="hero-title">
+          Cold Email That Runs in Your Gmail - <span class="accent">Set Once, Run for a Year</span>
+        </h1>
+        <p class="hero-sub">
+          Write your emails once. Launch once. SendingPilot handles every follow-up, resend, and reply detection automatically - inside your own Gmail - for months on end.
+        </p>
+        <div class="hero-ctas">
+          <a href="#section-pricing" class="btn btn-primary btn-lg">Get SendingPilot - from $4.9/mo</a>
+          <a href="#section-wizard" class="btn btn-ghost-white btn-lg">See how it works ↓</a>
+        </div>
+        <p class="hero-note">
+          <span>✅ Works with Gmail &amp; Google Workspace · ✅ Own it forever from $49 · ✅ No monthly fees if you choose lifetime</span>
+        </p>
+      </div>
+      <div class="hero-right">
+        <div class="hero-visual">
+          <p class="hero-visual-label">Live campaign - running automatically</p>
+          <div class="seq-card">
+            <div class="seq-icon blue">📧</div>
+            <div class="seq-info">
+              <div class="seq-title">Cold email sent</div>
+              <div class="seq-detail">Unique content picked randomly · john@company.com</div>
+            </div>
+            <span class="seq-status sent">Sent</span>
+          </div>
+          <div class="seq-connector"></div>
+          <div class="seq-card">
+            <div class="seq-icon green">👁️</div>
+            <div class="seq-info">
+              <div class="seq-title">Lead opened</div>
+              <div class="seq-detail">Opened 3× · Ghost stage gate triggered</div>
+            </div>
+            <span class="seq-status opened">Opened</span>
+          </div>
+          <div class="seq-connector"></div>
+          <div class="seq-card">
+            <div class="seq-icon amber">🔄</div>
+            <div class="seq-info">
+              <div class="seq-title">Follow-up #1 sent automatically</div>
+              <div class="seq-detail">Reply in same Gmail thread · Day 3</div>
+            </div>
+            <span class="seq-status auto">Auto</span>
+          </div>
+          <div class="seq-connector"></div>
+          <div class="seq-card">
+            <div class="seq-icon amber">🔄</div>
+            <div class="seq-info">
+              <div class="seq-title">Follow-up #2 sent automatically</div>
+              <div class="seq-detail">Fresh variation · Day 7</div>
+            </div>
+            <span class="seq-status auto">Auto</span>
+          </div>
+          <div class="seq-connector"></div>
+          <div class="seq-card">
+            <div class="seq-icon rose">💬</div>
+            <div class="seq-info">
+              <div class="seq-title">Reply detected - sequence stopped</div>
+              <div class="seq-detail">Lead moved to Replied · No more sends</div>
+            </div>
+            <span class="seq-status stopped">Stopped</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2 - CREDIBILITY STRIP
+============================================================ -->
+<section id="section-credibility">
+  <div class="container">
+    <div class="cred-inner">
+      <div class="cred-pill"><span class="cred-check">✓</span> Runs inside Gmail &amp; Google Workspace</div>
+      <div class="cred-divider"></div>
+      <div class="cred-pill"><span class="cred-check">✓</span> Your data never leaves your Google account</div>
+      <div class="cred-divider"></div>
+      <div class="cred-pill"><span class="cred-check">✓</span> Unlimited follow-ups &amp; resends</div>
+      <div class="cred-divider"></div>
+      <div class="cred-pill"><span class="cred-check">✓</span> Every email looks unique</div>
+      <div class="cred-divider"></div>
+      <div class="cred-pill"><span class="cred-check">✓</span> Monthly or own it forever</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 - THE PROBLEM
+============================================================ -->
+<section id="section-problem">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="eyebrow">The Cold Email Problem</span>
+      <h2 class="section-title">Your current tool makes you choose between simple and powerful</h2>
+      <p class="section-sub">You shouldn't have to pick between a tool that's easy to use and one that actually converts.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <p class="problem-label">The Simple Tools</p>
+        <h3>Powerful enough to send. Not powerful enough to convert.</h3>
+        <p>Tools like YAMM and GMass are easy to start with - but they stop at "sent." No real sequences. No follow-up intelligence. Every email is identical. Non-openers get nothing.</p>
+        <ul class="prob-list bad">
+          <li>❌ No ghost stage logic</li>
+          <li>❌ No resends to non-openers</li>
+          <li>❌ Every email identical</li>
+          <li>❌ Follow-ups are basic or missing</li>
+          <li>❌ No randomized send timing</li>
+        </ul>
+      </div>
+      <div class="problem-card">
+        <p class="problem-label">The Expensive Platforms</p>
+        <h3>Built for enterprise teams. Priced to match.</h3>
+        <p>Full-stack platforms like Snov and Apollo do everything - but they pull you out of Gmail entirely, charge $50-$100/month per seat, store your data on their servers, and come with a learning curve built for sales ops.</p>
+        <ul class="prob-list bad">
+          <li>❌ Leaves Gmail entirely</li>
+          <li>❌ $50-$100+/month per seat</li>
+          <li>❌ Your lead data on their servers</li>
+          <li>❌ Complex setup and onboarding</li>
+          <li>❌ Subscription you can't escape</li>
+        </ul>
+      </div>
+      <div class="problem-card highlighted">
+        <p class="problem-label blue">SendingPilot</p>
+        <h3>Full intelligence. Lives in Gmail. Yours forever.</h3>
+        <p>The full power of a dedicated cold email platform - built directly into your Gmail. Set up once and let it run for months. Pay once and own it forever.</p>
+        <ul class="prob-list good">
+          <li>✅ Lives inside your Gmail</li>
+          <li>✅ Unlimited sequences &amp; resends</li>
+          <li>✅ Unique content every single send</li>
+          <li>✅ Ghost stage &amp; smart routing</li>
+          <li>✅ From $49 - own it forever</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 - INTERACTIVE WIZARD CAROUSEL
+============================================================ -->
+<section id="section-wizard">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="eyebrow">The Campaign Wizard</span>
+      <h2 class="section-title">Everything configured in one guided flow</h2>
+      <p class="section-sub">Give your campaign a name - then the real magic starts. Eight steps, fully guided, launch-ready in minutes.</p>
+    </div>
+    <div class="wizard-wrap" id="wizardCarousel">
+      <!-- Browser chrome -->
+      <div class="wizard-chrome">
+        <div class="chrome-dots">
+          <div class="chrome-dot r"></div>
+          <div class="chrome-dot y"></div>
+          <div class="chrome-dot g"></div>
+        </div>
+        <div class="chrome-url">sendingpilot - Create New Campaign</div>
+      </div>
+      <!-- Slides + Callout -->
+      <div class="wizard-body">
+        <!-- SLIDES -->
+        <div class="wizard-slides">
+          <div class="wizard-slide active" data-step="0">
+            <img src="Step1.png" alt="Step 1 - Campaign Basics" loading="lazy" />
+          </div>
+          <div class="wizard-slide" data-step="1">
+            <img src="Step2.png" alt="Step 2 - Email Content" loading="lazy" />
+          </div>
+          <div class="wizard-slide" data-step="2">
+            <img src="Step3.png" alt="Step 3 - Follow-ups" loading="lazy" />
+          </div>
+          <div class="wizard-slide" data-step="3">
+            <img src="Step4.png" alt="Step 4 - Resends" loading="lazy" />
+          </div>
+          <div class="wizard-slide" data-step="4">
+            <img src="Step5.png" alt="Step 5 - Quota" loading="lazy" />
+          </div>
+          <div class="wizard-slide" data-step="5">
+            <img src="Step6.png" alt="Step 6 - Schedule" loading="lazy" />
+          </div>
+          <div class="wizard-slide" data-step="6">
+            <img src="Step7.png" alt="Step 7 - Leads" loading="lazy" />
+          </div>
+          <div class="wizard-slide" data-step="7">
+            <img src="Step8.png" alt="Step 8 - Review &amp; Launch" loading="lazy" />
+          </div>
+        </div>
+        <!-- CALLOUTS -->
+        <div class="wizard-callout">
+          <div class="callout-panel active" data-step="0">
+            <p class="callout-step">Step 1 of 8</p>
+            <h3 class="callout-title">📋 Campaign Basics</h3>
+            <p class="callout-desc">Give your campaign a descriptive name you'll recognize later. This is the foundation — everything else builds on it.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">📧</span> Campaign Name — e.g., Q3 B2B Outreach - Tech Sector</li>
+              <li><span class="pt-icon">📥</span> Import JSON — load a previously exported campaign config</li>
+              <li><span class="pt-icon">👁</span> Choose a name that makes sense weeks from now</li>
+              <li><span class="pt-icon">🚀</span> No limits — create unlimited campaigns for every audience</li>
+            </ul>
+          </div>
+          <div class="callout-panel" data-step="1">
+            <p class="callout-step">Step 2 of 8</p>
+            <h3 class="callout-title">Write once. Sound different every time.</h3>
+            <p class="callout-desc">Six content sections - each with unlimited variations. The system picks randomly on every send. Add spintax inside any field for word-level mixing.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">✍️</span> Subjects, Greetings, Openings, Value Props, CTAs, Closings</li>
+              <li><span class="pt-icon">🎲</span> Unlimited variations - random pick every send</li>
+              <li><span class="pt-icon">🔀</span> Spintax &#123;Hi&#124;Hello&#124;Hey&#125; inside any section</li>
+              <li><span class="pt-icon">👁</span> Live preview renders one random combination instantly</li>
+              <li><span class="pt-icon">📧</span> Test email uses exact same engine as live campaign</li>
+            </ul>
+          </div>
+          <div class="callout-panel" data-step="2">
+            <p class="callout-step">Step 3 of 8</p>
+            <h3 class="callout-title">Unlimited follow-ups. Real Gmail threads.</h3>
+            <p class="callout-desc">Every follow-up lands as a reply in the exact same Gmail thread. Smart Reply Detection stops the sequence the moment a lead responds.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">💬</span> Replies in the exact same Gmail thread</li>
+              <li><span class="pt-icon">🛑</span> Smart Reply Detection - sequence stops automatically</li>
+              <li><span class="pt-icon">⏱</span> Custom delay per stage, from the previous email</li>
+              <li><span class="pt-icon">∞</span> Unlimited stages - each with its own full template set</li>
+            </ul>
+          </div>
+          <div class="callout-panel" data-step="3">
+            <p class="callout-step">Step 4 of 8</p>
+            <h3 class="callout-title">Reach non-openers with a fresh angle.</h3>
+            <p class="callout-desc">Resends are fresh emails - new subject, new content, never a reply. Non-openers get a second chance without seeing the same message twice.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">📨</span> Fresh email to non-openers - not a copy of the original</li>
+              <li><span class="pt-icon">🔄</span> Unlimited attempts with configurable days between each</li>
+              <li><span class="pt-icon">📈</span> Auto-increase delay with every attempt</li>
+              <li><span class="pt-icon">📝</span> Each attempt has its own full template set</li>
+            </ul>
+          </div>
+          <div class="callout-panel" data-step="4">
+            <p class="callout-step">Step 5 of 8</p>
+            <h3 class="callout-title">Protect your sender reputation automatically.</h3>
+            <p class="callout-desc">Built-in Gmail safety guide shows safe sending ranges. Warm-up schedule ramps your quota gradually from day one. Waterfall rollover makes sure nothing goes to waste.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">🛡</span> Built-in Gmail safety limits guidance</li>
+              <li><span class="pt-icon">📈</span> Warm-up schedule: Day 1: 5 → Day 29+: 60 emails</li>
+              <li><span class="pt-icon">🎯</span> Split quota: Follow-ups / New Sends / Resends</li>
+              <li><span class="pt-icon">⬇</span> Waterfall rollover - unused slots flow down automatically</li>
+            </ul>
+          </div>
+          <div class="callout-panel" data-step="5">
+            <p class="callout-step">Step 6 of 8</p>
+            <h3 class="callout-title">Send on your schedule. Look completely human.</h3>
+            <p class="callout-desc">Choose your sending days, hours, and delay range. Random delay between your min and max means Gmail never sees a burst - it sees a person sending one by one.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">📅</span> Choose sending days - Mon–Fri by default</li>
+              <li><span class="pt-icon">🕐</span> Set start and end hour (e.g. 9 AM – 5 PM)</li>
+              <li><span class="pt-icon">🎲</span> Random delay between your min–max minutes</li>
+              <li><span class="pt-icon">👤</span> "Looks more human" toggle - zero burst pattern</li>
+            </ul>
+          </div>
+          <div class="callout-panel" data-step="6">
+            <p class="callout-step">Step 7 of 8</p>
+            <h3 class="callout-title">Your leads. Organized and reusable.</h3>
+            <p class="callout-desc">Upload a fresh CSV or reuse a saved list from a previous campaign. Only email is required. Save every import to a named list - ready for any future campaign.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">📥</span> Upload CSV or reuse any saved lead list</li>
+              <li><span class="pt-icon">✉️</span> Only email required - names optional</li>
+              <li><span class="pt-icon">💾</span> Save to named lists - reuse across unlimited campaigns</li>
+              <li><span class="pt-icon">🖱</span> Drag &amp; drop import - no manual formatting needed</li>
+            </ul>
+          </div>
+          <div class="callout-panel" data-step="7">
+            <p class="callout-step">Step 8 of 8</p>
+            <h3 class="callout-title">Review everything. Then walk away.</h3>
+            <p class="callout-desc">Full campaign summary before you go live. Every setting visible in one place. Save as draft or hit launch - from this moment your campaign runs automatically.</p>
+            <ul class="callout-pts">
+              <li><span class="pt-icon">📋</span> Full summary: follow-ups, quota, leads, schedule</li>
+              <li><span class="pt-icon">💾</span> Save as draft or launch immediately</li>
+              <li><span class="pt-icon">🚀</span> Campaign runs automatically inside your Gmail</li>
+              <li><span class="pt-icon">📆</span> Runs for weeks, months, or a full year untouched</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Controls -->
+      <div class="wizard-controls">
+        <div class="wizard-dots">
+          <button class="wizard-dot active" data-dot="0"></button>
+          <button class="wizard-dot" data-dot="1"></button>
+          <button class="wizard-dot" data-dot="2"></button>
+          <button class="wizard-dot" data-dot="3"></button>
+          <button class="wizard-dot" data-dot="4"></button>
+          <button class="wizard-dot" data-dot="5"></button>
+          <button class="wizard-dot" data-dot="6"></button>
+          <button class="wizard-dot" data-dot="7"></button>
+        </div>
+        <span class="wizard-counter">1 / 8</span>
+        <div class="wizard-nav">
+          <button class="wizard-btn" id="wizPrev">←</button>
+          <button class="wizard-btn" id="wizNext">→</button>
+        </div>
+      </div>
+	  <!-- Hover Toolbar -->
+<div class="wizard-hover-toolbar" id="wizardHoverToolbar">
+  <span class="toolbar-icon">🖱️</span>
+  <span class="toolbar-text">Use ← → arrows or dots to switch steps</span>
+  <button class="toolbar-close" id="toolbarClose" title="Don't show again">✕</button>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 - EVERYTHING IN ONE PLACE
+============================================================ -->
+<section id="section-features">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="eyebrow">Campaign Intelligence</span>
+      <h2 class="section-title">Not just sending - full campaign control</h2>
+      <p class="section-sub">Every tool you need to launch, monitor, and act on your campaigns - all from one place inside your Google Sheet.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon">📊</div><h3>Dashboard</h3><p>Your entire outreach at a glance. Today's sent count vs. quota, global open rate, reply rate, bounce rate, and unsubscribe rate - updated in real time. See your hottest leads the moment they open, across every campaign, without digging through rows.</p></div>
+      <div class="feat-card"><div class="feat-icon">📋</div><h3>All Campaigns</h3><p>Every campaign - active, paused, stopped, or draft - in one view. See sent counts broken down by type: new sends, follow-ups, and resends. Warm-up day and daily quota track automatically. Play, pause, stop, or duplicate any campaign in one click.</p></div>
+      <div class="feat-card featured"><span class="feat-tag">⭐ Unique to SendingPilot</span><div class="feat-icon">📈</div><h3>Engaged Leads</h3><p>Every lead who opened, replied, or unsubscribed - across all campaigns - in one filterable view. Not just who opened, but how many times (opened 8×, 4×, 3×). Your hottest prospects surface automatically. Export up to 10,000 engaged leads to CSV in one click and act on them immediately.</p></div>
+      <div class="feat-card"><div class="feat-icon">⏱️</div><h3>Activity Log</h3><p>A live, timestamped record of every event across all campaigns - sent, opened, reopened, follow-up triggered, unsubscribed. Search by email to trace any lead's full journey. Reopen tracking shows you exactly how many times a lead opened (Reopened 8×, 7×, 4×) - your hottest prospects are impossible to miss.</p></div>
+      <div class="feat-card"><div class="feat-icon">👥</div><h3>Manage Lead Lists</h3><p>Your permanent lead library - every list ever imported, searchable by name and sortable by date. See lead counts at a glance. View, import into a campaign, rename or delete any list in one click. Build once, reuse across unlimited campaigns - no re-uploading, no duplicate work.</p></div>
+      <div class="feat-card"><div class="feat-icon">📥</div><h3>Import Leads</h3><p>A clean 4-step import wizard - select or create a lead list, upload your CSV, preview and map columns, done. Only email is required. Select an existing list or create a new named one on the spot. Your leads stay organized from the moment they enter, ready to be assigned to any campaign at any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 - DATA PRIVACY
+============================================================ -->
+<section id="section-privacy">
+  <div class="container">
+    <div class="privacy-inner">
+      <div class="privacy-left">
+        <span class="eyebrow" style="color:#60a5fa">Data &amp; Privacy</span>
+        <h2 class="section-title">Your data never leaves your Google account</h2>
+        <p class="section-sub">Every SendingPilot user gets a completely independent copy. We never see your contacts, your emails, or your results.</p>
+        <div class="privacy-pts">
+          <div class="privacy-pt"><div class="privacy-pt-icon">🔐</div><div><h4>Your copy. Your data. Forever.</h4><p>You get your own independent copy of SendingPilot. Leads, campaigns, and results live in your Google account - not ours. Nobody else shares your instance.</p></div></div>
+          <div class="privacy-pt"><div class="privacy-pt-icon">🚫</div><div><h4>No shared database</h4><p>We never see your contacts, your emails, or your results. Your data never passes through a shared server or pooled infrastructure.</p></div></div>
+          <div class="privacy-pt"><div class="privacy-pt-icon">⚖️</div><div><h4>GDPR by architecture, not just policy</h4><p>Compliance isn't a promise - it's built in. Your data stays in your Google account, under your control, always.</p></div></div>
+          <div class="privacy-pt"><div class="privacy-pt-icon">🔗</div><div><h4>Your own tracking links</h4><p>Open and click tracking runs from your own Google Apps Script URL. Your tracking data is your data - not pooled with other users.</p></div></div>
+        </div>
+      </div>
+      <div class="privacy-right">
+        <div class="privacy-visual">
+          <p class="pv-title">Where your data lives</p>
+          <div class="pv-flow">
+            <div class="pv-row"><div class="pv-box hl"><p class="pv-label">Your Google Account</p><p class="pv-value">📊 Google Sheet</p></div></div>
+            <div class="pv-row" style="justify-content:center;gap:32px"><div style="text-align:center"><div style="color:#94a3b8;font-size:20px">↓</div></div><div style="text-align:center"><div style="color:#94a3b8;font-size:20px">↓</div></div></div>
+            <div class="pv-row"><div class="pv-box hl"><p class="pv-label">Sends from</p><p class="pv-value">📧 Your Gmail</p></div><div class="pv-arrow">↔</div><div class="pv-box hl"><p class="pv-label">Tracking via</p><p class="pv-value">🔗 Your Script URL</p></div></div>
+            <div class="pv-note"><span>✅ Our server never sees your email addresses, names, or results</span></div>
+            <div style="margin-top:12px;padding:12px;border:1px solid rgba(239,68,68,.2);border-radius:10px;background:rgba(239,68,68,.07);text-align:center"><span style="font-size:13px;font-weight:600;color:#fca5a5">❌ Your data → Our servers &nbsp; (This never happens)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 - SET IT AND FORGET IT
+============================================================ -->
+<section id="section-autopilot">
+  <div class="container">
+    <div class="autopilot-inner">
+      <div class="autopilot-left">
+        <span class="eyebrow">Autopilot</span>
+        <h2 class="section-title">Build once. Run for 12 months.</h2>
+        <p class="section-sub">Most campaigns die because nobody has time to follow up manually. SendingPilot runs the entire sequence on autopilot - from the first cold email to the final resend - while you focus on the replies that matter.</p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:10px"><span style="font-size:24px">⏰</span><div><p style="font-size:14px;font-weight:700;color:var(--navy)">Self-scheduling trigger</p><p style="font-size:13px;color:var(--gray)">Wakes up every 3-7 minutes randomly. Gmail never sees a pattern.</p></div></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:10px"><span style="font-size:24px">🛑</span><div><p style="font-size:14px;font-weight:700;color:var(--navy)">Auto-stops when it should</p><p style="font-size:13px;color:var(--gray)">Reply, bounce, or unsubscribe - lead exits the sequence immediately.</p></div></div>
+          <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:10px"><span style="font-size:24px">🔁</span><div><p style="font-size:14px;font-weight:700;color:var(--navy)">Runs for new leads indefinitely</p><p style="font-size:13px;color:var(--gray)">Import new leads anytime. Campaign picks them up and runs the full sequence.</p></div></div>
+        </div>
+      </div>
+      <div class="autopilot-right">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><p class="tl-day">Day 1</p><h4>Cold email sent</h4><p>Unique content generated - spintax + random variations. Looks hand-written.</p></div>
+          <div class="tl-item"><div class="tl-dot green"></div><p class="tl-day green">Day 4</p><h4>Follow-up #1 - openers only</h4><p>Ghost stage: only leads who opened get a follow-up. Reply in same thread.</p></div>
+          <div class="tl-item"><div class="tl-dot"></div><p class="tl-day">Day 7</p><h4>Resend to non-openers</h4><p>Fresh subject line, fresh content. Second chance for leads who missed it.</p></div>
+          <div class="tl-item"><div class="tl-dot green"></div><p class="tl-day green">Day 11</p><h4>Follow-up #2</h4><p>Another stage, another unique variation. Sequence continues automatically.</p></div>
+          <div class="tl-item"><div class="tl-dot amber"></div><p class="tl-day amber">Reply detected</p><h4>Sequence stops immediately</h4><p>Lead marked as Replied. No more sends. Your sender reputation stays clean.</p></div>
+          <div class="tl-item"><div class="tl-dot"></div><p class="tl-day">Months later</p><div class="tl-infinite"><span class="tl-infinite-icon">♾️</span><div><h4>Still running for new leads</h4><p>Import new contacts anytime. Campaign runs the full sequence for each one - automatically.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 - COMPARISON TABLE
+============================================================ -->
+<section id="section-comparison">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="eyebrow">How We Compare</span>
+      <h2 class="section-title">The only Gmail-native tool with full sequence intelligence</h2>
+      <p class="section-sub">See exactly where SendingPilot stands against the alternatives.</p>
+    </div>
+    <div class="comparison-wrap">
+      <table class="comparison-table">
+        <thead><tr><th>Feature</th><th>YAMM</th><th>GMass</th><th>Snov.io</th><th class="sp">✈️ SendingPilot</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Lives inside Gmail</td><td><span class="ct-yes">✓</span></td><td><span class="ct-yes">✓</span></td><td><span class="ct-no">✗ Separate platform</span></td><td class="sp"><span class="ct-sp">✓ Native</span></td></tr>
+          <tr><td class="row-label">Google Workspace support</td><td><span class="ct-yes">✓</span></td><td><span class="ct-yes">✓</span></td><td><span class="ct-no">✗</span></td><td class="sp"><span class="ct-sp">✓</span></td></tr>
+          <tr><td class="row-label">Follow-up sequences</td><td><span class="ct-no">Basic only</span></td><td><span class="ct-partial">Limited</span></td><td><span class="ct-yes">✓</span></td><td class="sp"><span class="ct-sp">✓ Unlimited</span></td></tr>
+          <tr><td class="row-label">Resends to non-openers</td><td><span class="ct-no">✗</span></td><td><span class="ct-partial">Partial</span></td><td><span class="ct-yes">✓</span></td><td class="sp"><span class="ct-sp">✓ Unlimited</span></td></tr>
+          <tr><td class="row-label">Unique content per email (spintax + variations)</td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td class="sp"><span class="ct-sp">✓ Yes</span></td></tr>
+          <tr><td class="row-label">Ghost stage logic (follow openers only)</td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td class="sp"><span class="ct-sp">✓ Yes</span></td></tr>
+          <tr><td class="row-label">Randomized send timing</td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td class="sp"><span class="ct-sp">✓ Yes</span></td></tr>
+          <tr><td class="row-label">Auto-stops on reply / bounce / unsub</td><td><span class="ct-no">✗</span></td><td><span class="ct-yes">✓</span></td><td><span class="ct-yes">✓</span></td><td class="sp"><span class="ct-sp">✓ Yes</span></td></tr>
+          <tr><td class="row-label">Your data stays in YOUR account</td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td><span class="ct-no">✗</span></td><td class="sp"><span class="ct-sp">✓ Always</span></td></tr>
+          <tr><td class="row-label">One-time purchase available</td><td><span class="ct-no">✗ Subscription only</span></td><td><span class="ct-no">✗ Subscription only</span></td><td><span class="ct-no">✗ Subscription only</span></td><td class="sp"><span class="ct-sp">✓ From $49</span></td></tr>
+          <tr><td class="row-label">Monthly price (1 seat)</td><td>$25+/mo</td><td>$25+/mo</td><td>$39+/mo</td><td class="sp"><span class="ct-sp">From $4.9/mo</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 - WHO IT'S FOR
+============================================================ -->
+<section id="section-personas">
+  <div class="container">
+    <div class="section-header centered"><span class="eyebrow">Who It's For</span><h2 class="section-title">Built for anyone who sends cold email from Gmail</h2></div>
+    <div class="personas-grid">
+      <div class="persona-card"><div class="persona-emoji">🚀</div><span class="persona-tier">Starter - 1 Gmail or Workspace</span><h3>Solo Founder</h3><p>Running outreach yourself with no team? Set up your campaign once and let it run while you build. One account, one setup, months of automatic outreach.</p><ul class="persona-feats"><li>Full campaign wizard - 8 steps, launch-ready</li><li>Unlimited follow-ups and resends</li><li>Set it on Sunday. Forget it until replies come in.</li><li>From $4.9/month or $49 one-time</li></ul></div>
+      <div class="persona-card"><div class="persona-emoji">💼</div><span class="persona-tier">Growth / Pro - 5 to 10 seats</span><h3>Small Sales Team</h3><p>Each rep runs their own campaigns from their own Gmail. No shared platform. No per-email fees. Unique content per rep, per campaign. Full visibility on who's engaging.</p><ul class="persona-feats"><li>Each rep gets their own independent instance</li><li>Engaged Leads view - know who's hot before it's too late</li><li>Activity Log - full event trail per rep</li><li>5 seats from $19/month or $149 one-time</li></ul></div>
+      <div class="persona-card"><div class="persona-emoji">🏢</div><span class="persona-tier">Scale / Enterprise - 20+ seats</span><h3>Agency</h3><p>Install it for each client. One-time cost per account tier. Client data never touches a third-party server - it stays in their own Google account. Full control, zero liability.</p><ul class="persona-feats"><li>Each client gets their own independent copy</li><li>Client data stays in their Google account - never yours</li><li>No per-client recurring fees on lifetime plan</li><li>20 seats from $59/month or $399 one-time</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 10 - PRICING
+============================================================ -->
+<section id="section-pricing">
+  <div class="container">
+    <div class="section-header centered"><span class="eyebrow">Pricing</span><h2 class="section-title">Pay monthly - or own it forever</h2><p class="section-sub">Subscribe month-to-month for flexibility, or pay once and own SendingPilot forever. No seat fees ever. No per-email charges.</p></div>
+    <div class="pricing-toggle-wrap"><div class="pricing-toggle"><button class="tog-btn active" data-plan="monthly">Monthly</button><button class="tog-btn" data-plan="lifetime">Own It Forever <span class="tog-save">BEST VALUE</span></button></div></div>
+    <div class="pricing-grid">
+      <div class="pricing-card"><p class="p-tier">Starter</p><p class="p-seats">👤 1 Gmail or Workspace account</p><div class="p-price price-monthly"><span class="p-amount">$4.9</span><span class="p-period">/mo</span></div><div class="p-price price-lifetime" style="display:none"><span class="p-amount">$49</span></div><p class="p-note price-monthly">Billed monthly. Cancel anytime.</p><p class="p-note price-lifetime" style="display:none">Pay once. Own it forever.<br>Includes 1 year of updates.</p><div class="p-divider"></div><ul class="p-feats"><li><span class="ck">✓</span> 1 Gmail or Workspace account</li><li><span class="ck">✓</span> Unlimited campaigns</li><li><span class="ck">✓</span> Unlimited follow-up stages</li><li><span class="ck">✓</span> Unlimited resend attempts</li><li><span class="ck">✓</span> Spintax + unlimited variations</li><li><span class="ck">✓</span> Auto reply / bounce / unsub detection</li><li><span class="ck">✓</span> Full campaign wizard</li></ul><button class="p-cta outline">Get Starter</button></div>
+      <div class="pricing-card popular"><div class="popular-badge">⭐ Most Popular</div><p class="p-tier">Growth</p><p class="p-seats">👥 5 Gmail or Workspace accounts</p><div class="p-price price-monthly"><span class="p-amount">$19</span><span class="p-period">/mo</span></div><div class="p-price price-lifetime" style="display:none"><span class="p-amount">$149</span></div><p class="p-note price-monthly">Billed monthly. Cancel anytime.</p><p class="p-note price-lifetime" style="display:none">Pay once. Own it forever.<br>Includes 1 year of updates.</p><div class="p-divider"></div><ul class="p-feats"><li><span class="ck">✓</span> 5 Gmail or Workspace accounts</li><li><span class="ck">✓</span> Everything in Starter</li><li><span class="ck">✓</span> Each seat runs independently</li><li><span class="ck">✓</span> Engaged Leads view per account</li><li><span class="ck">✓</span> Full Activity Log per account</li><li><span class="ck">✓</span> Warm-up schedule per account</li></ul><button class="p-cta filled">Get Growth</button></div>
+      <div class="pricing-card"><p class="p-tier">Pro</p><p class="p-seats">🏢 10 Gmail or Workspace accounts</p><div class="p-price price-monthly"><span class="p-amount">$34</span><span class="p-period">/mo</span></div><div class="p-price price-lifetime" style="display:none"><span class="p-amount">$249</span></div><p class="p-note price-monthly">Billed monthly. Cancel anytime.</p><p class="p-note price-lifetime" style="display:none">Pay once. Own it forever.<br>Includes 1 year of updates.</p><div class="p-divider"></div><ul class="p-feats"><li><span class="ck">✓</span> 10 Gmail or Workspace accounts</li><li><span class="ck">✓</span> Everything in Growth</li><li><span class="ck">✓</span> Ideal for growing sales teams</li><li><span class="ck">✓</span> JSON import/export per campaign</li><li><span class="ck">✓</span> Duplicate campaigns across accounts</li></ul><button class="p-cta outline">Get Pro</button></div>
+      <div class="pricing-card"><p class="p-tier">Scale</p><p class="p-seats">🚀 20 Gmail or Workspace accounts</p><div class="p-price price-monthly"><span class="p-amount">$59</span><span class="p-period">/mo</span></div><div class="p-price price-lifetime" style="display:none"><span class="p-amount">$399</span></div><p class="p-note price-monthly">Billed monthly. Cancel anytime.</p><p class="p-note price-lifetime" style="display:none">Pay once. Own it forever.<br>Includes 1 year of updates. After year 1, keep using forever - pay only if you want latest updates.</p><div class="p-divider"></div><ul class="p-feats"><li><span class="ck">✓</span> 20 Gmail or Workspace accounts</li><li><span class="ck">✓</span> Everything in Pro</li><li><span class="ck">✓</span> Perfect for agencies</li><li><span class="ck">✓</span> Client data never leaves their account</li><li><span class="ck">✓</span> No per-client fees ever</li></ul><button class="p-cta outline">Get Scale</button></div>
+    </div>
+    <div class="enterprise-card"><div><h3>Enterprise - 20+ accounts</h3><p>Managing a large team or building for multiple clients? Let's talk about a custom plan.</p></div><a href="mailto:hello@sendingpilot.app" class="btn btn-ghost">Contact Us →</a></div>
+    <p class="pricing-footnote">Instant delivery after purchase · Works with any Gmail or Google Workspace account · After year 1, keep using forever - pay only if you want the latest updates</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 11 - FAQ
+============================================================ -->
+<section id="section-faq">
+  <div class="container">
+    <div class="section-header centered"><span class="eyebrow">FAQ</span><h2 class="section-title">Common questions</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">Where is my data stored?<span class="faq-chevron">⌄</span></button><div class="faq-a">Your data never leaves your Google account. Every SendingPilot user gets their own independent copy of the tool - your leads, campaigns, and results live in your own Google Sheet. We never see your contacts, your emails, or your campaign data. Our server only handles anonymous token generation and content templating - never your actual lead data.</div></div>
+      <div class="faq-item"><button class="faq-q">Does it work with regular Gmail and Google Workspace?<span class="faq-chevron">⌄</span></button><div class="faq-a">Yes - SendingPilot works with both personal Gmail accounts (@gmail.com) and Google Workspace accounts (your company domain). Each account gets its own independent instance. The tool connects directly to whichever Gmail account you authorize it with.</div></div>
+      <div class="faq-item"><button class="faq-q">What's the difference between monthly and one-time pricing?<span class="faq-chevron">⌄</span></button><div class="faq-a">Monthly gives you full access billed month-to-month - cancel anytime. The one-time payment means you own that version of SendingPilot forever with no ongoing fees. It includes one year of updates. After year one, the tool keeps working exactly as it is - you only pay again if you want to upgrade to a newer version with new features. No one is going to shut off your access.</div></div>
+      <div class="faq-item"><button class="faq-q">Will my emails land in spam?<span class="faq-chevron">⌄</span></button><div class="faq-a">SendingPilot is designed to maximize deliverability. Because emails send from your own Gmail account (not a shared sending server), they carry your sender reputation - not a pool shared with thousands of other users. Random send timing means Gmail never sees a burst. Warm-up schedule gradually increases your daily limit. Spintax and unlimited variations mean every email is unique - no identical content being flagged across recipients. The built-in quota guidance also keeps you well below Gmail's daily limits.</div></div>
+      <div class="faq-item"><button class="faq-q">How do I install SendingPilot?<span class="faq-chevron">⌄</span></button><div class="faq-a">After purchase on Gumroad or Lemon Squeezy, you receive a link to make your own copy of the Google Sheet. Open it with your Google account, follow the one-time setup steps to authorize your Gmail, and you're ready to create your first campaign. No software to install. No browser extension needed. It runs entirely from your Google Sheet.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 12 - FINAL CTA
+============================================================ -->
+<section id="section-final-cta">
+  <div class="container">
+    <h2 class="fct-title">Stop following up manually.<br>Run on autopilot for a year.</h2>
+    <p class="fct-sub">Set up once. Walk away. Let SendingPilot handle every follow-up, resend, and reply detection - automatically, inside your own Gmail.</p>
+    <div class="fct-btns">
+      <a href="#section-pricing" class="btn btn-white btn-lg">Get SendingPilot - from $4.9/mo</a>
+      <a href="#section-pricing" class="btn btn-ghost-white btn-lg">Own it forever from $49 →</a>
+    </div>
+    <p class="fct-note">Works with Gmail &amp; Google Workspace · Instant delivery · Your data stays in your Google account</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="sp-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand"><a href="#" class="nav-logo"><span class="logo-icon">✈️</span>SendingPilot</a><p>Gmail-native cold email automation. Set it once, run it for a year. Your data never leaves your Google account.</p></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="#section-wizard">How It Works</a></li><li><a href="#section-features">Features</a></li><li><a href="#section-comparison">Compare</a></li><li><a href="#section-pricing">Pricing</a></li><li><a href="#section-faq">FAQ</a></li></ul></div>
+      <div class="footer-col"><h4>Get It</h4><ul><li><a href="#">Buy on Gumroad</a></li><li><a href="#">Buy on Lemon Squeezy</a></li><li><a href="mailto:hello@sendingpilot.app">Contact Us</a></li><li><a href="#">Support</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 SendingPilot. All rights reserved.</p><p>Made for Gmail &amp; Google Workspace</p></div>
+  </div>
+</footer>
+<script>
+(function() {
+  /* ============================================================
+     MOBILE NAV TOGGLE
+  ============================================================ */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+  navLinks.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', function() { navLinks.classList.remove('open'); }); });
+
+      /* ============================================================
+     WIZARD CAROUSEL
+  ============================================================ */
+  const carousel  = document.getElementById('wizardCarousel');
+  const slides    = carousel.querySelectorAll('.wizard-slide');
+  const callouts  = carousel.querySelectorAll('.callout-panel');
+  const dots      = carousel.querySelectorAll('.wizard-dot');
+  const counter   = carousel.querySelector('.wizard-counter');
+  const prevBtn   = document.getElementById('wizPrev');
+  const nextBtn   = document.getElementById('wizNext');
+  const total     = slides.length;
+  let   current   = 0;
+  let   timer     = null;
+  let   isHovering = false;
+  
+  // Toolbar + cookie
+  const toolbar     = document.getElementById('wizardHoverToolbar');
+  const toolbarClose = document.getElementById('toolbarClose');
+  const COOKIE_NAME = 'wizard_toolbar_dismissed';
+  let   toolbarDismissed = false;
+
+  // Check cookie on load
+  function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+    return match ? decodeURIComponent(match[2]) : null;
+  }
+  
+  if (getCookie(COOKIE_NAME) === '1') {
+    toolbarDismissed = true;
+    if (toolbar) toolbar.style.display = 'none';
+  }
+
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    callouts[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (index + total) % total;
+    slides[current].classList.add('active');
+    callouts[current].classList.add('active');
+    dots[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + total;
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (!isHovering) {
+      timer = setInterval(function() { goTo(current + 1); }, 3000);
+    }
+  }
+
+  function stopTimer() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function showToolbar() {
+    if (toolbar && !toolbarDismissed) {
+      toolbar.style.display = 'flex';
+      toolbar.style.opacity = '1';
+      toolbar.style.visibility = 'visible';
+      toolbar.style.transform = 'translateX(-50%) translateY(0)';
+    }
+  }
+
+  function hideToolbar() {
+    if (toolbar) {
+      toolbar.style.opacity = '0';
+      toolbar.style.visibility = 'hidden';
+      toolbar.style.transform = 'translateX(-50%) translateY(10px)';
+    }
+  }
+
+  // Close button - set cookie and hide forever
+  if (toolbarClose) {
+    toolbarClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      toolbarDismissed = true;
+      // Set cookie for 365 days
+      document.cookie = COOKIE_NAME + '=1; path=/; max-age=' + (60*60*24*365) + '; SameSite=Lax';
+      hideToolbar();
+      // Remove toolbar after transition
+      setTimeout(function() {
+        if (toolbar) toolbar.style.display = 'none';
+      }, 300);
+    });
+  }
+
+  // Initialize
+  goTo(0);
+  startTimer();
+  hideToolbar();
+
+  // Hover: pause + show toolbar (if not dismissed)
+  carousel.addEventListener('mouseenter', function() {
+    isHovering = true;
+    stopTimer();
+    showToolbar();
+  });
+
+  carousel.addEventListener('mouseleave', function() {
+    isHovering = false;
+    hideToolbar();
+    startTimer();
+  });
+
+  // Manual controls
+  dots.forEach(function(dot, i) {
+    dot.addEventListener('click', function() {
+      stopTimer();
+      goTo(i);
+      if (!isHovering) startTimer();
+    });
+  });
+
+  prevBtn.addEventListener('click', function() {
+    stopTimer();
+    goTo(current - 1);
+    if (!isHovering) startTimer();
+  });
+
+  nextBtn.addEventListener('click', function() {
+    stopTimer();
+    goTo(current + 1);
+    if (!isHovering) startTimer();
+  });
+  
+  
+  /* ============================================================
+     PRICING TOGGLE
+  ============================================================ */
+  const monthlyBtn  = document.querySelector('[data-plan="monthly"]');
+  const lifetimeBtn = document.querySelector('[data-plan="lifetime"]');
+  const monthlyEls  = document.querySelectorAll('.price-monthly');
+  const lifetimeEls = document.querySelectorAll('.price-lifetime');
+
+  function showMonthly() {
+    monthlyBtn.classList.add('active');
+    lifetimeBtn.classList.remove('active');
+    monthlyEls.forEach(function(el) { el.style.display = ''; });
+    lifetimeEls.forEach(function(el) { el.style.display = 'none'; });
+  }
+  function showLifetime() {
+    lifetimeBtn.classList.add('active');
+    monthlyBtn.classList.remove('active');
+    lifetimeEls.forEach(function(el) { el.style.display = ''; });
+    monthlyEls.forEach(function(el) { el.style.display = 'none'; });
+  }
+  monthlyBtn.addEventListener('click', showMonthly);
+  lifetimeBtn.addEventListener('click', showLifetime);
+
+  /* ============================================================
+     FAQ ACCORDION
+  ============================================================ */
+  document.querySelectorAll('.faq-q').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item   = btn.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(el) { el.classList.remove('open'); });
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
